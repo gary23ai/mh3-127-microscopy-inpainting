@@ -51,3 +51,11 @@ Run the following command with NumPy installed.
     python restore_predictions.py DATA_DIRECTORY OUTPUT_DIRECTORY
 
 The input folder contains the five original masked NPZ archives described in [SOURCES.md](SOURCES.md). The output folder receives one float32 mean and one standard deviation array per image, each 256 × 256. The archive predicted_gaps.npz contains predicted means at missing pixels in row-major order and full predicted standard deviation maps. Observed intensities come directly from the supplied inputs. All 244 restored arrays were checked for exact numerical agreement with the final experiment. Evaluate uncertainty on missing pixels only.
+
+## Repeated-mask test of expert selection
+
+Run `python sprint/check.py` with NumPy to reproduce the supplemental comparison from [image-level errors](sprint/coverage.csv) and [recorded decisions](sprint/decisions.json). This offline audit applies the mask-specific routing rule and computes a paired 95% bootstrap interval over 10,000 draws, grouping all three repeats of each image and stratifying by mask geometry and modality. No language-model call or image download is required.
+
+Claude Code and Codex independently saw development summaries from 27 AFM, PFM and KPFM images. Both chose four-level linear calibration (L4) for regular rows and an independent ridge scale model (R4) for random rows and scattered pixels. The evaluation used 26 topographs and 10 STEM images, a 16-column buffer and a fresh fit for each remask. A third mask seed was evaluated after the expert choices had been recorded. The original holes have no known targets.
+
+Mean coverage error across all draws was 0.029089 for the MLP and 0.029378 for the selected experts. On the third draw alone it was 0.027955 and 0.030545, respectively. The difference across three draws was inconclusive. We retain the MLP. This audit uses a smaller sample and a separate split from Table 1.

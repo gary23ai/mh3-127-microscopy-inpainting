@@ -1,0 +1,12 @@
+{
+ "claude": {
+  "scan_lines": "L4",
+  "random_lines": "R4",
+  "dropped_pixels": "R4"
+ },
+ "codex": {
+  "scan_lines": "L4",
+  "random_lines": "R4",
+  "dropped_pixels": "R4"
+ }
+}

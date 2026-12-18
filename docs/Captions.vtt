@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:01.042 --> 00:00:04.792
+Can you trust the pixels a microscope never recorded?
+
+2
+00:00:05.000 --> 00:00:09.917
+A reconstruction can look convincing even when the missing values are wrong.
+
+3
+00:00:10.083 --> 00:00:14.042
+We predict an intensity and an uncertainty for every gap.
+
+4
+00:00:14.958 --> 00:00:20.000
+The challenge includes a hundred and twenty-two images from five datasets.
+
+5
+00:00:20.167 --> 00:00:25.500
+Some have missing rows. Others have scattered losses or entire regions missing.
+
+6
+00:00:25.708 --> 00:00:29.417
+A scan that stops early leaves evidence on only one side.
+
+7
+00:00:30.292 --> 00:00:34.083
+First, we blend several estimates of each missing pixel.
+
+8
+00:00:34.250 --> 00:00:39.208
+We measure how much the estimates disagree
+and how far the nearest measurement is.
+
+9
+00:00:39.417 --> 00:00:42.250
+That gives us a starting value and a spread.
+
+10
+00:00:43.125 --> 00:00:48.208
+To train without a complete reference, we
+hide some of the pixels we actually measured.
+
+11
+00:00:48.417 --> 00:00:52.792
+A small network learns to correct both the value and its uncertainty.
+
+12
+00:00:52.958 --> 00:00:56.375
+We score the corrections on separate blocks of the image.
+
+13
+00:00:57.292 --> 00:01:00.583
+The shape of the gap determines which method we use.
+
+14
+00:01:00.750 --> 00:01:06.042
+For missing rows and scattered pixels, sixty-three images get the neural correction.
+
+15
+00:01:06.250 --> 00:01:09.583
+For the other fifty-nine, we keep the original blend.
+
+16
+00:01:10.458 --> 00:01:14.083
+Here is the same field before and after reconstruction.
+
+17
+00:01:14.250 --> 00:01:18.417
+The third panel shows uncertainty only where measurements were missing.
+
+18
+00:01:18.625 --> 00:01:24.375
+Brighter bands mean greater predicted
+uncertainty. Every measured pixel stays unchanged.
+
+19
+00:01:25.250 --> 00:01:28.458
+We tested three new masks per eligible image.
+
+20
+00:01:28.667 --> 00:01:34.875
+The network reduced average coverage error by
+nearly ten percent. Forty-four images improved.
+
+21
+00:01:35.042 --> 00:01:39.667
+For regularly spaced missing rows, a linear correction was slightly better.
+
+22
+00:01:40.583 --> 00:01:45.583
+A stricter test separated training and scoring regions by sixteen columns.
+
+23
+00:01:45.750 --> 00:01:50.417
+It also changed the calibration data. The advantage became uncertain.
+
+24
+00:01:50.625 --> 00:01:56.292
+We keep the correction selective and report
+uncertainty alongside every reconstruction.
