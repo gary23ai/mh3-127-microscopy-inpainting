@@ -1,0 +1,5 @@
+# Mask-conditioned correction, frozen after two development evaluations
+
+Neural adjustment of mean and standard deviation only for scan_lines, random_lines and dropped_pixels. Keep the pooled interpolator unchanged for blobs, lakes and cutoff. This choice used the development and shift results. On those two sets, all three errors fell in each of the three selected masks. The larger contiguous gaps showed less consistent behavior.
+
+Use additional offsets 40217, 51139 and 63187 with one new remask per image and offset. Aggregate equally within each selected mask, then across the three masks. Do not retune on these seeds. Require reductions in calibration error, normalized MAE and normalized CRPS for each three-mask seed average and for each mask averaged over seeds, against pooled v6. If a criterion fails, retain the original as the primary output. Report the linear control, and the one-mask dataset-excluded test separately. Both are diagnostics. Repeated visible pixels across masks do not supply new images. No hidden-test claim.
